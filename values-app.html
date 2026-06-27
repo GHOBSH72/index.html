@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كيف تغرس القيم – دليل عملي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --green-dark: #2d6a4f;
+    --green-mid: #52b788;
+    --green-light: #b7e4c7;
+    --green-pale: #f0faf4;
+    --gold: #e9c46a;
+    --gold-dark: #c9a227;
+    --purple: #6b4fa0;
+    --purple-light: #e8e0f5;
+    --coral: #e76f51;
+    --sky: #4895ef;
+    --sky-light: #dff0ff;
+    --cream: #fdfaf4;
+    --ink: #1a2e22;
+    --muted: #6b7c6e;
+    --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #1b4332 60%, var(--purple) 100%);
+    padding: 52px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.13);
+    top: -80px; left: -80px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(233,196,106,0.10);
+    bottom: -60px; right: -40px;
+  }
+  .hero-icon { font-size: 56px; margin-bottom: 10px; }
+  .hero h1 {
+    font-size: 2rem; font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+    position: relative; z-index: 1;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    color: var(--green-light);
+    font-size: 0.95rem;
+    margin-top: 10px;
+    position: relative; z-index: 1;
+    max-width: 500px;
+    margin-inline: auto;
+  }
+  .program-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 0.82rem;
+    border-radius: 20px;
+    padding: 4px 18px;
+    margin-top: 18px;
+    position: relative; z-index: 1;
+  }
+
+  /* ─── NAV TABS ─── */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 18px 16px 0;
+    background: var(--green-dark);
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.12);
+    color: var(--green-light);
+    border: none;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--cream);
+    color: var(--green-dark);
+  }
+  .tab-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+
+  /* ─── MAIN ─── */
+  .main { padding: 24px 16px 48px; max-width: 720px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── CARD ─── */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 1.3rem; }
+
+  /* ─── PHASE STEPPER ─── */
+  .phases { display: flex; flex-direction: column; gap: 14px; }
+  .phase {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 0.97rem;
+  }
+  .phase-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .phase-body {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .phase.open .phase-body { display: block; }
+  .phase-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tool-chip {
+    background: var(--green-pale);
+    color: var(--green-dark);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Phase colors */
+  .ph1 { background: #fff8e1; } .ph1 .phase-num { background: var(--gold-dark); }
+  .ph1.open { border-color: var(--gold); }
+  .ph2 { background: var(--sky-light); } .ph2 .phase-num { background: var(--sky); }
+  .ph2.open { border-color: var(--sky); }
+  .ph3 { background: var(--green-pale); } .ph3 .phase-num { background: var(--green-mid); }
+  .ph3.open { border-color: var(--green-mid); }
+  .ph4 { background: var(--purple-light); } .ph4 .phase-num { background: var(--purple); }
+  .ph4.open { border-color: var(--purple); }
+
+  /* ─── FACTORS GRID ─── */
+  .factors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .factor-card {
+    background: var(--green-pale);
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .factor-card .f-icon { font-size: 2rem; margin-bottom: 6px; }
+  .factor-card .f-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+  .factor-card .f-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ─── CHALLENGES ─── */
+  .challenge-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--green-pale);
+  }
+  .challenge-row:last-child { border-bottom: none; }
+  .ch-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .ch-problem { font-weight: 700; font-size: 0.92rem; color: var(--coral); }
+  .ch-solution { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+  .ch-solution strong { color: var(--green-dark); }
+
+  /* ─── BASICS CHECKLIST ─── */
+  .basics-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .basics-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-pale);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--green-dark);
+  }
+  .basics-list li span:first-child { font-size: 1.3rem; }
+
+  /* ─── PLANNER ─── */
+  .planner-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 0.88rem; font-weight: 700; color: var(--green-dark); }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    border: 2px solid var(--green-light);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--green-mid);
+  }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .btn-primary {
+    background: var(--green-dark);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--green-mid); }
+
+  .plan-result {
+    background: var(--green-pale);
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 16px;
+    display: none;
+  }
+  .plan-result.show { display: block; }
+  .plan-result h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+  .plan-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .plan-step-num {
+    background: var(--green-mid);
+    color: #fff;
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .plan-step-text { font-size: 0.88rem; color: var(--ink); line-height: 1.6; }
+
+  /* ─── QUOTE ─── */
+  .quote-box {
+    background: linear-gradient(135deg, var(--green-dark), #1b4332);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .quote-text {
+    font-size: 0.97rem;
+    line-height: 1.8;
+    color: var(--green-light);
+    font-style: italic;
+  }
+  .quote-line { width: 40px; height: 3px; background: var(--gold); border-radius: 2px; margin: 12px auto; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--green-light);
+    margin-top: 12px;
+  }
+
+  /* scroll reveal */
+  .fade-in { animation: fadeUp 0.4s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-icon">🌱</div>
+  <h1>كيف تغرس <span>القيم</span></h1>
+  <p class="hero-sub">القيمة هي المحرك الأساسي للسلوك — وغرسها يتطلب منهجية متكاملة تبدأ من القناعة وتصل إلى الممارسة الدائمة.</p>
+  <div class="program-badge">برنامج: فن غرس القيم – انطلاقة</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('basics')">🧠 الأساسيات</button>
+  <button class="tab-btn" onclick="showTab('phases')">📶 مراحل الغرس</button>
+  <button class="tab-btn" onclick="showTab('factors')">⚙️ العوامل المؤثرة</button>
+  <button class="tab-btn" onclick="showTab('challenges')">⚠️ تحديات وحلول</button>
+  <button class="tab-btn" onclick="showTab('planner')">📋 مخطط جلستي</button>
+</div>
+
+<!-- ─────── MAIN ─────── -->
+<div class="main">
+
+  <!-- TAB 1: BASICS -->
+  <div id="basics" class="section active fade-in">
+    <div class="quote-box">
+      <div class="quote-text">القيمة هي المحرك الأساسي للسلوك، وغرسها يتطلب منهجية متكاملة تبدأ من القناعة الوجدانية وصولاً إلى الممارسة السلوكية الدائمة.</div>
+      <div class="quote-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💡</span> فهم الأساسيات</div>
+      <ul class="basics-list">
+        <li><span>❓</span> <span>ما هي القيم؟ — المعتقدات الجوهرية التي تحرك السلوك (core beliefs)</span></li>
+        <li><span>🔄</span> <span>الفرق بين التعليم والغرس — المعرفة مقابل المعرفة + الفعل</span></li>
+        <li><span>🌱</span> <span>الغرس ليس تلقيناً — بل رحلة من الإثارة إلى الممارسة</span></li>
+        <li><span>🧭</span> <span>الهدف: قيمة راسخة تظهر في السلوك التلقائي</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📖</span> ما الفرق الحقيقي؟</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:#fff3cd;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:6px;">📚</div>
+          <div style="font-weight:700;font-size:0.88rem;color:#856404;margin-bottom:4px;">التعليم</div>
+          <div style="font-size:0.8rem;color:#6c5700;">نقل المعلومة<br>إلى العقل</div>
+        </div>
+        <div style="background:#d1fae5;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:6px;">🌿</div>
+          <div style="font-weight:700;font-size:0.88rem;color:#065f46;margin-bottom:4px;">الغرس</div>
+          <div style="font-size:0.8rem;color:#064e3b;">تحويل المعرفة<br>إلى سلوك راسخ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PHASES -->
+  <div id="phases" class="section fade-in">
+    <div class="card">
+      <div class="card-title"><span class="icon">📶</span> مراحل الغرس الأربعة</div>
+      <div class="phases">
+
+        <div class="phase ph1" onclick="togglePhase(this)">
+          <div class="phase-header">
+            <div class="phase-num">١</div>
+            <div>المرحلة الأولى: التوعية</div>
+            <span style="margin-right:auto;font-size:1rem;">▾</span>
+          </div>
+          <div class="phase-body">
+            <p>مرحلة الإشعال الأولى — تحريك الاهتمام وخلق الفضول قبل أي محتوى.</p>
+            <div class="phase-tools">
+              <span class="tool-chip">🔔 الإثارة</span>
+              <span class="tool-chip">📢 التعريف بالأهمية</span>
+              <span class="tool-chip">💬 قصص مؤثرة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase ph2" onclick="togglePhase(this)">
+          <div class="phase-header">
+            <div class="phase-num">٢</div>
+            <div>المرحلة الثانية: بناء الفهم</div>
+            <span style="margin-right:auto;font-size:1rem;">▾</span>
+          </div>
+          <div class="phase-body">
+            <p>ترسيخ المعنى عبر الحوار والنقاش وربط القيمة بمصادرها الشرعية والعقلية.</p>
+            <div class="phase-tools">
+              <span class="tool-chip">💬 الحوار والمناقشة</span>
+              <span class="tool-chip">📜 التأصيل الشرعي</span>
+              <span class="tool-chip">🤔 طرح الأسئلة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase ph3" onclick="togglePhase(this)">
+          <div class="phase-header">
+            <div class="phase-num">٣</div>
+            <div>المرحلة الثالثة: التطبيق</div>
+            <span style="margin-right:auto;font-size:1rem;">▾</span>
+          </div>
+          <div class="phase-body">
+            <p>ترجمة القيمة إلى ممارسة فعلية من خلال الأنشطة والمشاريع الميدانية.</p>
+            <div class="phase-tools">
+              <span class="tool-chip">🛠️ الأنشطة العملية</span>
+              <span class="tool-chip">🗺️ المشاريع الميدانية</span>
+              <span class="tool-chip">🏛️ الرحلات الهادفة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase ph4" onclick="togglePhase(this)">
+          <div class="phase-header">
+            <div class="phase-num">٤</div>
+            <div>المرحلة الرابعة: التعزيز</div>
+            <span style="margin-right:auto;font-size:1rem;">▾</span>
+          </div>
+          <div class="phase-body">
+            <p>الاستمرار والتثبيت حتى تصبح القيمة جزءاً من هوية الفرد.</p>
+            <div class="phase-tools">
+              <span class="tool-chip">📊 المتابعة والتقييم</span>
+              <span class="tool-chip">🏆 المنافسة الإيجابية</span>
+              <span class="tool-chip">🎁 التحفيز والمكافأة</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: FACTORS -->
+  <div id="factors" class="section fade-in">
+    <div class="card">
+      <div class="card-title"><span class="icon">⚙️</span> العوامل المؤثرة في الغرس</div>
+      <div class="factors-grid">
+        <div class="factor-card">
+          <div class="f-icon">🌿</div>
+          <div class="f-title">نوع القيمة</div>
+          <div class="f-desc">قيم إيمانية، أخلاقية، اجتماعية — لكل نوع أسلوب غرس مختلف</div>
+        </div>
+        <div class="factor-card">
+          <div class="f-icon">🧒</div>
+          <div class="f-title">الفرد المستهدف</div>
+          <div class="f-desc">العمر، المرحلة التعليمية، الخلفية، الاهتمامات الشخصية</div>
+        </div>
+        <div class="factor-card">
+          <div class="f-icon">📅</div>
+          <div class="f-title">السن والتوقيت</div>
+          <div class="f-desc">الطفولة المبكرة أكثر قابلية — التوقيت الصحيح يضاعف الأثر</div>
+        </div>
+        <div class="factor-card">
+          <div class="f-icon">🧑‍🏫</div>
+          <div class="f-title">مهارة المربي</div>
+          <div class="f-desc">القدوة + الأسلوب + القدرة على بناء علاقة ثقة حقيقية</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💎</span> مبدأ أساسي</div>
+      <p style="font-size:0.92rem;color:var(--muted);line-height:1.8;">
+        المربي الناجح يقرأ <strong style="color:var(--green-dark)">الفرد</strong> قبل أن يختار <strong style="color:var(--green-dark)">الأسلوب</strong>. 
+        لا يوجد نموذج واحد يصلح للجميع — الحكمة في التكييف.
+      </p>
+    </div>
+  </div>
+
+  <!-- TAB 4: CHALLENGES -->
+  <div id="challenges" class="section fade-in">
+    <div class="card">
+      <div class="card-title"><span class="icon">⚠️</span> تحديات وحلولها</div>
+
+      <div class="challenge-row">
+        <div class="ch-icon">⚔️</div>
+        <div>
+          <div class="ch-problem">الصراع القيمي</div>
+          <div class="ch-solution">تعارض القيم التي يحملها الفرد مع ما تحاول غرسه.<br>
+          <strong>الحل:</strong> ابدأ بالحوار لفهم المنطلق، لا بالمواجهة المباشرة</div>
+        </div>
+      </div>
+
+      <div class="challenge-row">
+        <div class="ch-icon">🔁</div>
+        <div>
+          <div class="ch-problem">التناقض في السلوك</div>
+          <div class="ch-solution">يقول الفرد الصواب لكن لا يطبقه.<br>
+          <strong>الحل:</strong> ركز على التطبيق التدريجي + التعزيز الفوري عند كل خطوة</div>
+        </div>
+      </div>
+
+      <div class="challenge-row">
+        <div class="ch-icon">🌫️</div>
+        <div>
+          <div class="ch-problem">غياب وضوح الرؤية</div>
+          <div class="ch-solution">المربي غير متأكد من الهدف الحقيقي للجلسة.<br>
+          <strong>الحل:</strong> حدد قيمة واحدة وأثراً واحداً لكل جلسة</div>
+        </div>
+      </div>
+
+      <div class="challenge-row">
+        <div class="ch-icon">⏳</div>
+        <div>
+          <div class="ch-problem">قلة الصبر</div>
+          <div class="ch-solution">توقع النتائج السريعة في عملية تحتاج وقتاً.<br>
+          <strong>الحل:</strong> قِس الأثر بالمؤشرات السلوكية الصغيرة، لا بالنتائج الكبيرة</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 5: PLANNER -->
+  <div id="planner" class="section fade-in">
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> مخطط جلسة غرس القيم</div>
+      <div class="planner-form">
+
+        <div class="form-row">
+          <label class="form-label">القيمة المستهدفة</label>
+          <input class="form-input" id="p-value" type="text" placeholder="مثال: الصدق، الأمانة، الكرم...">
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">الفئة العمرية</label>
+          <select class="form-select" id="p-age">
+            <option value="">اختر...</option>
+            <option value="6-9">٦–٩ سنوات</option>
+            <option value="10-13">١٠–١٣ سنة</option>
+            <option value="14-17">١٤–١٧ سنة</option>
+            <option value="18+">١٨ سنة فأكثر</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">المرحلة التي ستركز عليها</label>
+          <select class="form-select" id="p-phase">
+            <option value="1">المرحلة ١ – التوعية</option>
+            <option value="2">المرحلة ٢ – بناء الفهم</option>
+            <option value="3">المرحلة ٣ – التطبيق</option>
+            <option value="4">المرحلة ٤ – التعزيز</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">ملاحظات عن المتعلمين (اختياري)</label>
+          <textarea class="form-textarea" id="p-notes" placeholder="مثال: يحبون القصص، يتأثرون بالأمثلة العملية..."></textarea>
+        </div>
+
+        <button class="btn-primary" onclick="generatePlan()">🌱 احسب خطوات الجلسة</button>
+      </div>
+
+      <div class="plan-result" id="plan-result">
+        <h3>🗂️ خطة جلستك</h3>
+        <div id="plan-steps"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">برنامج: فن غرس القيم – انطلاقة &nbsp;|&nbsp; دليل عملي تفاعلي</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).classList.remove('fade-in');
+  void document.getElementById(id).offsetWidth;
+  document.getElementById(id).classList.add('fade-in');
+  event.target.classList.add('active');
+}
+
+function togglePhase(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+const phaseData = {
+  "1": {
+    label: "التوعية",
+    steps: [
+      "افتح بقصة أو موقف يثير تساؤلاً حول القيمة (٣–٥ دقائق)",
+      "اطرح سؤالاً محورياً: «لماذا هذه القيمة مهمة في حياتنا؟»",
+      "شارك مثالاً من الواقع أو من السيرة يُبرز أثر القيمة",
+      "اختم بتشويق للجلسة القادمة وما ستكتشفونه"
+    ]
+  },
+  "2": {
+    label: "بناء الفهم",
+    steps: [
+      "راجع المفهوم باختصار ثم اطرحه للنقاش الجماعي",
+      "اربط القيمة بدليل شرعي (آية أو حديث أو قاعدة) وناقشوا دلالته",
+      "اطرح سيناريو واقعي: «ماذا ستفعل لو...؟» — دع الفئة تفكر",
+      "لخص الفهم المشترك في جملة واحدة يصيغها المتعلمون بأنفسهم"
+    ]
+  },
+  "3": {
+    label: "التطبيق",
+    steps: [
+      "صمم نشاطاً عملياً يتطلب تطبيق القيمة فعلياً (فردي أو جماعي)",
+      "خصص مشروعاً صغيراً ميدانياً متعلقاً بالقيمة للأسبوع القادم",
+      "ناقشوا معاً: ما الصعوبات التي قد تواجهون في التطبيق؟",
+      "اطلب من كل فرد يكتب تعهداً شخصياً بخطوة واحدة سيطبقها"
+    ]
+  },
+  "4": {
+    label: "التعزيز",
+    steps: [
+      "ابدأ بمراجعة ما طُبق من الجلسة السابقة — احتفل بكل خطوة",
+      "استخدم مسابقة أو تحدياً يعزز الالتزام (مع الحفاظ على الروح التعاونية)",
+      "قدم مكافأة معنوية (ثناء، شهادة، دور قيادي) لمن أظهر التزاماً",
+      "ضع مؤشراً قابلاً للقياس للمتابعة خلال الأسبوع القادم"
+    ]
+  }
+};
+
+function generatePlan() {
+  const val = document.getElementById('p-value').value.trim();
+  const age = document.getElementById('p-age').value;
+  const phase = document.getElementById('p-phase').value;
+
+  if (!val) {
+    alert('من فضلك أدخل القيمة المستهدفة');
+    return;
+  }
+
+  const data = phaseData[phase];
+  const ageTips = {
+    "6-9": "💡 نصيحة: استخدم قصصاً وألواناً وأنشطة يدوية — تجنب المفاهيم المجردة.",
+    "10-13": "💡 نصيحة: المسابقات والأنشطة الجماعية تعمل بشكل ممتاز مع هذه الفئة.",
+    "14-17": "💡 نصيحة: احترم استقلاليتهم — ادعهم للتفكير النقدي لا فقط للتلقي.",
+    "18+": "💡 نصيحة: النقاش العميق والمشاريع الميدانية ذات الأثر الحقيقي تحقق أعلى تأثير."
+  };
+
+  let stepsHTML = '';
+  data.steps.forEach((step, i) => {
+    stepsHTML += `<div class="plan-step">
+      <div class="plan-step-num">${i + 1}</div>
+      <div class="plan-step-text">${step}</div>
+    </div>`;
+  });
+
+  if (age && ageTips[age]) {
+    stepsHTML += `<div style="background:#fff3cd;border-radius:10px;padding:12px;margin-top:10px;font-size:0.85rem;color:#856404;">${ageTips[age]}</div>`;
+  }
+
+  stepsHTML = `<div style="background:var(--green-pale);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.88rem;color:var(--green-dark);font-weight:600;">
+    🌿 القيمة: <strong>${val}</strong> &nbsp;|&nbsp; 📶 المرحلة: <strong>${data.label}</strong>
+  </div>` + stepsHTML;
+
+  document.getElementById('plan-steps').innerHTML = stepsHTML;
+  const result = document.getElementById('plan-result');
+  result.classList.add('show');
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
